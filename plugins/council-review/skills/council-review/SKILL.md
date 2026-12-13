@@ -241,7 +241,9 @@ than forcing empirical gates to apply where they don't.
 
 **Quantitative error-analysis pass.** For every quantitative headline, run the
 statistical robustness battery in `references/statistical-robustness.md` and show the
-arithmetic. Name the error most at risk here: **Type I** (false positive: is the
+arithmetic. Compute it with a code tool when one is available (a one-line Python
+check), never only in prose: a `Recomputed` number that is wrong is the review's
+own worst false positive. Name the error most at risk here: **Type I** (false positive: is the
 "significant" result just `m x alpha` chances at the null? does it survive correction?
 what is the binomial by-chance tail?) or **Type II** (underpowered null: what is the
 minimum detectable effect size at this N? is the CI wide enough that "no effect" is

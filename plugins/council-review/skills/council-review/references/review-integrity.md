@@ -123,7 +123,12 @@ Paper Assistant Tool feedback mostly or fully grounded (Google Research blog, 20
   in artifact mode, and a short quote or the exact number.
 - **A grounding tag**: `Anchored` (located and quoted), `Recomputed` (the review
   re-derived the number), or `Inferred` (follows from what is present but not
-  directly shown). An `Inferred` finding cannot be a Blocker unless it survives the
+  directly shown). A `Recomputed` number must be computed with a tool (a short
+  Python or R snippet, or a calculator) whenever one is available, not worked out in
+  prose: mental arithmetic is where AI reviews produce confidently wrong numbers (in
+  testing, a review stated a binomial standard error off by a factor of sqrt(10)
+  under this tag). Without a tool, show every step and re-derive the result a
+  second way, or tag it `Inferred`. An `Inferred` finding cannot be a Blocker unless it survives the
   load-bearing verification step.
 - **The transplant test.** If the comment could be pasted into a review of a
   different paper unchanged ("the evaluation could be more extensive", "consider

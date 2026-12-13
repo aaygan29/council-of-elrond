@@ -114,7 +114,7 @@ The v0.4 and v0.5 additions are drawn from the AI-for-science and AI-review lite
 | Sakana AI Scientist reviewer ([arXiv:2408.06292](https://arxiv.org/abs/2408.06292)) | Ensemble + meta-review reached near-human balanced accuracy on OpenReview decisions | Balanced-accuracy protocol for measuring the Council; sealed-subagent ensemble in Deep scope |
 | REFORMS ([Sci. Adv. 2024](https://reforms.cs.princeton.edu/)) and Kapoor & Narayanan leakage taxonomy | Leakage is pervasive in ML-based science and erased claimed ML advantages when corrected | Domain mapping; Gate 0 leakage tells |
 
-`references/review-integrity.md` also describes how to measure the Council itself (balanced accuracy on known decisions, seeded-error recall, rating discrimination, gameability, injection robustness), and `evals/evals.json` includes cases for each new guard, including a clean study that the Council must ACCEPT.
+`references/review-integrity.md` also describes how to measure the Council itself (balanced accuracy on known decisions, seeded-error recall, rating discrimination, gameability, injection robustness), and `evals/evals.json` includes cases for each new guard, including a clean study that the Council must ACCEPT. All 17 evals were run blind on a separate model and graded against their expected behavior. Two runs stated a wrong number under the `Recomputed` tag (a binomial SE off by sqrt(10), an exact Spearman p of .058 where the true value is .033), so recomputed numbers must now come from a code tool when one is available.
 
 ## Data & grounding
 
