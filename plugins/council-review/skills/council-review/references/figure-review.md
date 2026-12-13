@@ -98,6 +98,19 @@ The cross-check between what the text asserts and what the picture actually show
 
 ---
 
+## F5 - Image integrity screen (photographic and blot data)
+
+For microscopy, gels, blots, and other photographic panels, look for duplicated or
+reused panels (the same image under two labels, possibly rotated, flipped, or
+cropped), cloned regions inside one image, splice boundaries in blots with no
+dividing line, and unexplained background discontinuities. Journals screen for this
+with dedicated tools (for example Proofig, and the STM Integrity Hub). A visual read
+by the Council is a screen, not forensics. Report candidates as `Anchored` findings,
+for example "panels 3B and 5D appear to be the same field", and recommend a
+dedicated image-forensics check. Never state manipulation as fact from a visual
+impression. A confirmed duplication on a panel that carries a central claim is a
+Gate 0 integrity Blocker.
+
 ## Figure-set level
 
 After the per-figure pass, judge the set:

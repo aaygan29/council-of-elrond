@@ -1,7 +1,7 @@
 {
   "name": "council-review",
-  "description": "Empirical, adversarial research review for Claude. A twelve-seat Council of Elrond panel judges papers, proposals, and live code+results against an extended gate ladder: the empirical core (provenance, seed variance, specification robustness, specificity, confound control, mechanism, claim calibration) plus a methodology-completeness tier (external validity, measurement reliability, reproducibility, ethics/safety, analytic integrity/preregistration), a quantitative Type I/II error-analysis pass, a conditional figure-integrity review, a conditional multiverse-robustness gate for in-silico neuro/AI work, and a conditional theoretical-soundness gate. The review self-calibrates (per-finding confidence, abstains when evidence-blocked, guards its own reviewer biases, verifies the load-bearing finding, and runs a final coherence pass before the verdict) and maps onto non in-silico reporting standards (CONSORT/STROBE/PRISMA/ARRIVE) for clinical and biomedical work. A development stance adds generative paper-writing feedback and a Reviewer-2 pre-mortem. Works on any quantitative empirical claim, not only neuro/AI.",
-  "version": "0.4.1",
+  "description": "Empirical, adversarial research review for Claude. A twelve-seat Council of Elrond panel judges papers, proposals, and live code+results against a gate ladder: the empirical core (provenance/leakage, seed variance, specification robustness, specificity, confounds, mechanism, claim calibration), a methodology tier (external validity, measurement reliability, reproducibility, ethics/safety, preregistration), and conditional figure, theory, multiverse, venue-scoring, and automated-research (AI-scientist) audits. A generate-then-verify error sweep checks numbers, derivations, and citation existence. The review guards against the measured failure modes of AI reviewers (prompt injection, leniency and rating compression, style-over-substance, herding, generic comments, low recall), returns grounded severity-ranked findings with a coverage statement, and maps onto CONSORT/STROBE/PRISMA/ARRIVE and ML standards (REFORMS, TRIPOD+AI, DOME, CLAIM). Covers the whole review cycle: pre-submission self-check (claim tree, Reviewer-2 pre-mortem, effort-ranked revision plan), rebuttal drafting grounded in the paper, area-chair meta-review and review-quality audit, re-review of revisions with claim-drift detection, and grant review on funder rubrics (NIH, NSF, ERC, Horizon Europe).",
+  "version": "0.5.0",
   "author": {
     "name": "Aayush Gandhi"
   },
@@ -23,6 +23,11 @@
     "machine-learning",
     "preregistration",
     "scientific-integrity",
-    "paper-writing"
+    "paper-writing",
+    "rebuttal",
+    "meta-review",
+    "grant-review",
+    "ai-reviewer-integrity",
+    "automated-research-audit"
   ]
 }

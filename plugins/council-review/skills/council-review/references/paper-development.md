@@ -91,6 +91,24 @@ survives review." It is also the single feature that most helps the continuing
 writing process: the author leaves knowing exactly which objections to pre-empt in the
 next draft.
 
+## Revision plan (leverage per unit of effort)
+
+Authors act on a ranked plan, not on a list of complaints. In development stance, end
+with a revision plan that orders every fixable finding by **verdict leverage divided by
+effort**:
+
+| # | Fix | Finding(s) it closes | Effort | Verdict leverage |
+|---|---|---|---|---|
+| 1 | Rewrite "drives" as "is associated with" in abstract + Sec 5 | Boromir Major | minutes | removes a Gate 6 FAIL |
+| 2 | Add partial correlation controlling log-params | Galadriel Blocker | hours | decides Gate 4; can move MAJOR REVISION to ACCEPT |
+| 3 | Second-site validation | Faramir Major | new study | needed only for the "general biomarker" claim; or scope the claim down instead |
+
+Effort bands: **minutes** (wording, caption, scope), **hours** (re-analysis on data in
+hand), **days** (new runs, more seeds), **new study** (new data or design). Where a
+claim can be either supported by expensive work or scoped down cheaply, list both and
+say which the evidence currently favors. Cheap, high-leverage fixes go first: wording
+and scope changes that remove a Gate 6 failure are the best trade in most drafts.
+
 ## Generative feedback discipline
 
 In development mode, a finding without a fix is half-done. For each finding give:

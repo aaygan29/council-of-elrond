@@ -18,6 +18,12 @@ in gate evidence rather than reasoning from neuro/AI intuitions alone.
 | STROBE | Observational studies: cohort, case-control, cross-sectional | Gate 4 (confounding, adjustment set), Gate 7 (selection bias, representativeness of the sample), Gate 8 (exposure/outcome measurement, missing data) |
 | PRISMA | Systematic reviews and meta-analyses | Gate 0 (search reproducibility, database + date range + search string), Gate 2 (heterogeneity across included studies), Gate 11 (protocol registration, e.g. PROSPERO) |
 | ARRIVE | Animal research | Gate 0 (sample-size justification, randomization to group), Gate 9 (housing/husbandry, blinding of assessors), Gate 10 (welfare and ethical approval) |
+| REFORMS (Kapoor et al., Sci. Adv. 2024; 32 items, 8 modules) | Any science that uses ML as a measurement or prediction instrument | Gate 0 (the eight-type leakage taxonomy of Kapoor & Narayanan, Patterns 2023: use its model info sheet), Gate 7 (target population vs. evaluation population), Gate 9 (computational reproducibility), Gate 6 (interpretation limits) |
+| TRIPOD+AI (BMJ 2024) | Clinical prediction models, regression or ML | Gate 0 (outcome definition, predictor timing), Gate 7 (external validation, not just internal), Gate 8 (calibration as well as discrimination), Gate 10 (fairness across subgroups) |
+| CONSORT-AI / SPIRIT-AI (2020) | Trials and trial protocols evaluating an AI intervention | Gate 9 (AI version, inputs, human-AI interaction specified), Gate 7 (input-data quality in deployment), Gate 10 (error analysis and harms) |
+| DOME (Nat. Methods 2021) | ML in biology | Gate 0 (Data: split independence, redundancy between train and test such as sequence homology), Gate 3 (Optimization: baselines, hyperparameter fairness), Gate 9 (Model availability), Gate 1/7 (Evaluation) |
+| CLAIM (2024 update) | AI in medical imaging | Gate 0 (patient-level splits, reference standard), Gate 7 (external test set), Gate 8 (annotation reliability) |
+| NeurIPS / ICML paper checklist | ML venue submissions | Gate 1 (error bars and how computed), Gate 9 (compute, code, data), Gate 10 (broader impacts, safeguards), Gate 6 (limitations section) |
 | Clinical-trial hooks | Any interventional human trial | Trial registration (ClinicalTrials.gov / ISRCTN) checked at Gate 11; intention-to-treat vs per-protocol analysis checked at Gate 0/7; pre-specified primary vs secondary endpoints checked at Gate 11; adverse-event reporting checked at Gate 10 |
 
 Treat the right-hand column as "which gate this checklist item feeds," not as a
@@ -46,6 +52,15 @@ randomized sample?).
   (or adjustment for a confounder set that omits an obvious one, e.g. baseline
   severity). This is a Gate 4 / Gate 6 failure: the claim's causal language has
   outrun what an unadjusted or under-adjusted association can support.
+- **ML-based science with leakage** - preprocessing, feature selection, or
+  imputation fit on the full dataset before splitting; temporal data split at
+  random; near-duplicate records (same patient, same protein family, same site)
+  on both sides of the split. Kapoor & Narayanan found that when leakage was
+  corrected in published civil-war-prediction studies, the claimed ML advantage
+  over older models disappeared. Gate 0 failure.
+- **Discrimination without calibration** - a clinical prediction model reported
+  with AUROC only. TRIPOD+AI asks for calibration too; a well-ranking model with
+  wrong absolute risks is unsafe to deploy. Gate 8 failure for any deployment claim.
 
 ## When the standard isn't listed
 
