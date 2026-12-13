@@ -10,6 +10,8 @@ reflexively - each one costs context and time, and a clean gate needs no help.
 | Trigger (a gate/seat needs...) | Skill to invoke | What it returns to the review |
 |---|---|---|
 | Novelty / "has this been done" / prior-art map (Legolas, Gate 6) | `literature-review` | Screened sources, synthesis, novelty assessment, citation-support check |
+| Citation existence / metadata check (Legolas, `error-sweep.md` S4, Gate A) | a reference-verification tool if installed (e.g. `verify_reference`, `verify_bibtex`, `search_works` over OpenAlex/arXiv) | verified / mismatch / not_found per reference; treat not_found as a candidate to confirm, not a verdict |
+| Closest-prior-art search for the novelty delta (Legolas) | a paper search tool if installed (OpenAlex/Semantic Scholar/Consensus style), else `literature-review` | the 1-3 nearest works, to state what this work adds beyond them |
 | Broad web search beyond academic lit (Legolas) | `deep-research` | Cited multi-source report with attribution |
 | Biomedical claim, MeSH terms, PMID/citation verification (Legolas, Aragorn) | `pubmed-database` | Verified PubMed records, MeSH-precise hits, citation confirmation |
 | General scholarly-writing quality: structure, argument rigor, framing (Boromir, Elrond) | `scholar-evaluation` | Structured scholarly critique to fold into findings |
@@ -47,6 +49,18 @@ reflexively - each one costs context and time, and a clean gate needs no help.
   you already know is wasted motion.
 
 ## Note on subagents
+
+**Sealed seats in Deep scope.** The strongest use of subagents here is independence,
+not speed: AI reviewers that see each other converge (`review-integrity.md` Guard 4).
+When the user has asked for multi-agent depth, give each seated reviewer (or a small
+group of related seats) its own subagent with only the work, its charge sheet, and the
+gates it owns, and no access to the other seats' output. Elrond then synthesizes from
+the returned sealed notes and keeps a minority report. An ensemble of independent
+reviews followed by an area-chair style synthesis is also what the best-measured
+automated reviewer used (Sakana AI Scientist: five independent reviews then a
+meta-review); ensembling mainly reduces variance rather than raising accuracy, so
+use it for Deep audits, not routine reviews.
+
 
 If supporting skills are run via subagents, remember the parent rule for this
 environment: spawn agents only when the user has asked for that depth of work. For

@@ -436,6 +436,69 @@ broken proof, in which case it is closer to REJECT.
 
 ---
 
+## Gate A - Automated-Research Audit (conditional)
+
+**Question:** When an AI system ran the experiments, chose the analyses, or wrote the
+paper, did the automation introduce failure modes a human reader cannot see from the
+manuscript alone?
+
+**Fires only when** the work was produced wholly or substantially by an AI scientist /
+agentic pipeline (AI Scientist, Agent Laboratory, Kosmos-style systems, a coding agent
+that ran the sweep, an LLM that selected which results to report), or when the user's
+own results came out of an agent loop. Disclosed or obvious. Otherwise mark
+**N/A - human-directed analysis**.
+
+**Why a separate gate.** Luo, Kasirzadeh & Shah (NeurIPS 2025, arXiv:2509.08713) audited
+two AI scientist systems and named four pitfalls that do not show in the paper: (1)
+inappropriate benchmark selection (systems favored benchmarks with strong prior SOTA or
+just the first options listed), (2) data leakage, (3) metric misuse (sensitivity to the
+order metrics were listed; substituting the user's metric with another), and (4)
+**post-hoc selection bias**: the system decides which experiments to report through an
+internal reward, which is training-on-the-test-set by another name. Their LLM auditor
+detected these at about chance level from the paper alone and far better once given
+**logs and generated code** (roughly 51% to 74-82% accuracy across versions). At
+Agents4Science 2025 (arXiv:2511.15534), the first venue for AI-authored papers, human
+co-authors still had to catch AI errors; press coverage reported hallucinated references,
+stale supporting documents, and technical polish masking weak scientific judgment. Kosmos
+(Edison Scientific, arXiv:2511.02824) shows what good looks like and where it still breaks:
+every report statement links to the notebook cell or paper behind it, and independent
+experts found data-analysis statements ~85% reproducible but synthesis/interpretation
+statements only ~58% accurate.
+
+**Checks (owned by Bilbo, with Eowyn on logs):**
+- **Denominator.** How many ideas, runs, seeds, benchmarks, prompts, or analysis
+  variants did the system try, and how many are reported? Without the denominator, every
+  reported result is a selected maximum; apply the multiplicity pass in
+  `statistical-robustness.md` with m = attempts, not m = reported tests.
+- **Logs and code present?** Demand the agent's execution trace, the generated code, and
+  the full run table. Without them the gate is `evidence-blocked`, and the headline caps
+  at T2 regardless of the stated statistics.
+- **Benchmark and metric choice.** Was the benchmark set fixed by a human before the run,
+  or chosen by the system? Does the reported metric match the one specified in the task?
+  Swap in the specified metric if it differs.
+- **Leakage introduced by automation.** Did the agent's code touch test data during
+  preprocessing, feature selection, early stopping, or prompt tuning? Read the code, not
+  the description of the code.
+- **Statement-level traceability.** Can each quantitative statement be traced to the cell
+  or file that produced it? Untraceable statements are T1 at best. Give interpretation
+  and synthesis statements the most scrutiny: they are where automated systems are least
+  accurate.
+- **Fabricated scaffolding.** Hallucinated citations, invented dataset details, or
+  methods text describing steps the code does not perform (run the citation pass in
+  `error-sweep.md` S4 on every reference).
+
+**FAIL looks like:** an AI-written paper reporting one benchmark out of five the agent
+ran; a "best configuration" whose selection rule is the agent's own reward on the test
+split; a methods section describing 5-fold CV over code that does a single split; a
+results claim with no log behind it.
+
+**Verdict weight:** an undisclosed post-hoc selection over many attempts, or methods text
+that contradicts the executed code, invalidates the headline and is treated like a
+Gate 0 failure. Missing logs alone is MAJOR REVISION with the logs named as the decisive
+request.
+
+---
+
 ## Modern ML / empirical failure-mode checklist (cross-cutting)
 
 Beyond the numbered gates, sweep for the failure modes that sink applied ML and
